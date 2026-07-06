@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Map</title>
+<style>
+    * { margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #e8e8e8; }
+    #map {
+        width: 100%; height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    #map img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    #markerLabel {
+        position: fixed;
+        bottom: 10px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 9999;
+        background: rgba(76,175,80,0.9);
+        color: white;
+        padding: 10px 20px;
+        border-radius: 20px;
+        font-size: 14px;
+        font-family: sans-serif;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        pointer-events: none;
+    }
+</style>
+</head>
+<body>
+<div id="map"><img id="staticMap" /></div>
+<div id="markerLabel">加载中...</div>
+<script>
+var centerLat = 39.9042;
+var centerLng = 116.4074;
+
+function loadMap() {
+    var url = 'https://restapi.amap.com/v3/staticmap?zoom=15&size=600*400&markers=large,0xE53935,A:' +
+        centerLng.toFixed(6) + ',' + centerLat.toFixed(6) +
+        '&key=55e6a0a2774de22286642d63b675e835';
+    document.getElementById('staticMap').src = url;
+    document.getElementById('markerLabel').textContent = centerLat.toFixed(6) + ', ' + centerLng.toFixed(6);
+    if (window.Android) Android.onLocationSelected(centerLat, centerLng);
+}
+
+function setCenter(lat, lng, zoom) {
+    centerLat = lat;
+    centerLng = lng;
+    loadMap();
+}
+
+loadMap();
+</script>
+</body>
+</html>
