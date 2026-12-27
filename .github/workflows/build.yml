@@ -23,10 +23,11 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          validate-wrappers: false  # ⚠️ 关键：关闭 wrapper 校验
+          validate-wrappers: false
 
+      # 核心改动：直接使用全局 gradle 命令，不再依赖不存在的 ./gradlew
       - name: Build debug APK
-        run: ./gradlew assembleDebug
+        run: gradle assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
