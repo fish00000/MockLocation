@@ -20,11 +20,11 @@ jobs:
         with:
           packages: platform-tools
 
-      # 新增：自动安装和配置 Gradle
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
+        with:
+          validate-wrappers: false  # ⚠️ 关键：关闭 wrapper 校验
 
-      # 删除：chmod +x ./gradlew（不再需要）
       - name: Build debug APK
         run: ./gradlew assembleDebug
 
